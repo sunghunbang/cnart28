@@ -223,7 +223,7 @@ const DEMO_DB = {
     { token: 'd4e5f6a7b8c9d0e1', name: '최하늘', memo: '28기', status: '미제출', submittedAt: '', reviewNote: '' }
   ],
   essays: [
-    { token: 'a1b2c3d4e5f6a7b8', submittedAt: '2026-11-10 21:14', editCount: 0, name: '김예진', highSchool: '충남예술고등학교', hsMajor: '디자인', prep: '방과후', academy: '', career: '3년 2개월', year: '2027학년도', track: '수시', univ: '홍익대', campus: '서울', major: '시각디자인과', ratio: '12.4 : 1', special: '실기 우수', multi: '국민대 시각디자인', gpa: '2.8', mock: '국어2 · 영어2 · 사탐3 (9월 모평)', q1: '중학교 때 포스터 공모전을 계기로 시각디자인에 관심을 갖게 되었고…', q2: '평일에는 실기 후 하루 2시간씩 국어·영어를 꾸준히…', q3: '1학년 때는 기초 소묘, 2학년부터 기초디자인 위주로…', q4: '1학년 B, 2학년부터 A를 유지했습니다…', q5: '제시물: 투명 컵, 전구, 리본. 조건: 빛의 이동을 주제로…', q6: '조용했고 조명이 약간 어두웠습니다…', q7: '2학년 여름 슬럼프 때 크로키 노트를 다시…', q8: '발상 노트를 꾸준히 쓴 것이…', q9: '시간 배분 연습을 꼭 하세요…', works: [{ id: 'd1', caption: '빛의 이동' }, { id: 'd2', caption: '' }, { id: 'd3', caption: '' }, { id: 'd4', caption: '' }, { id: 'd5', caption: '' }] },
+    { token: 'a1b2c3d4e5f6a7b8', submittedAt: '2026-11-10 21:14', editCount: 0, name: '김예진', highSchool: '충남예술고등학교', hsMajor: '디자인', prep: '방과후', academy: '', career: '3년 2개월', year: '2027학년도', track: '수시', univ: '홍익대', campus: '서울', major: '시각디자인과', ratio: '12.4 : 1', special: '실기 우수', multi: '국민대(시각디자인학과) / 서울과기대(디자인학과)', gpa: '2.8', mock: '국어2 · 영어2 · 사탐3 (9월 모평)', q1: '중학교 때 포스터 공모전을 계기로 시각디자인에 관심을 갖게 되었고…', q2: '평일에는 실기 후 하루 2시간씩 국어·영어를 꾸준히…', q3: '1학년 때는 기초 소묘, 2학년부터 기초디자인 위주로…', q4: '1학년 B, 2학년부터 A를 유지했습니다…', q5: '제시물: 투명 컵, 전구, 리본. 조건: 빛의 이동을 주제로…', q6: '조용했고 조명이 약간 어두웠습니다…', q7: '2학년 여름 슬럼프 때 크로키 노트를 다시…', q8: '발상 노트를 꾸준히 쓴 것이…', q9: '시간 배분 연습을 꼭 하세요…', works: [{ id: 'd1', caption: '빛의 이동' }, { id: 'd2', caption: '' }, { id: 'd3', caption: '' }, { id: 'd4', caption: '' }, { id: 'd5', caption: '' }] },
     { token: 'b2c3d4e5f6a7b8c9', submittedAt: '2026-11-11 19:02', editCount: 1, name: '박서연', highSchool: '충남예술고등학교', hsMajor: '서양화', prep: '방과후+학원', academy: '○○미술학원', career: '2년 6개월', year: '2027학년도', track: '정시', univ: '서울과기대', campus: '', major: '조형예술과', ratio: '8.1 : 1', special: '', multi: '', gpa: '3.4', mock: '', q1: '서양화 전공으로 회화의 깊이를 더 공부하고 싶어…', q2: '수능 위주로…', q3: '인물 수채화를 매일 1장씩…', q4: '…', q5: '주제: 나의 공간…', q6: '…', q7: '…', q8: '…', q9: '…', works: [{ id: 'e1', caption: '' }, { id: 'e2', caption: '' }, { id: 'e3', caption: '' }, { id: 'e4', caption: '' }, { id: 'e5', caption: '' }, { id: 'e6', caption: '' }] },
     { token: 'c3d4e5f6a7b8c9d0', submittedAt: '2026-11-09 23:40', editCount: 0, name: '이도윤', highSchool: '충남예술고등학교', hsMajor: '디자인', prep: '학원', academy: '△△미술학원', career: '4년', year: '2027학년도', track: '수시', univ: '경희대', campus: '국제', major: '산업디자인학과', ratio: '6.7 : 1', special: '', multi: '', gpa: '3.1', mock: '', q1: '…', q2: '…', q3: '…', q4: '…', q5: '짧음', q6: '…', q7: '…', q8: '…', q9: '…', works: [{ id: 'f1', caption: '' }, { id: 'f2', caption: '' }, { id: 'f3', caption: '' }, { id: 'f4', caption: '' }, { id: 'f5', caption: '' }] }
   ]
@@ -307,7 +307,7 @@ function filteredEssays() {
   return DATA.essays.filter(e => {
     const s = DATA.students.find(x => x.token === e.token) || {};
     return (!fm || e.hsMajor === fm) && (!ft || e.track === ft) && (!fy || e.year === fy) && (!fa || s.status === fa) &&
-      (!q || [e.name, e.univ, e.major, e.campus].join(' ').includes(q));
+      (!q || [e.name, e.univ, e.major, e.campus, e.multi].join(' ').includes(q));
   }).sort((a, b) => (a.univ || '').localeCompare(b.univ || '', 'ko'));
 }
 function renderCards() {
@@ -315,7 +315,7 @@ function renderCards() {
   $('#cards').innerHTML = list.length ? list.map(e => {
     const s = DATA.students.find(x => x.token === e.token) || {};
     return `<div class="ec" data-open="${esc(e.token)}">
-      <div class="top"><div class="u">${esc(e.univ)}${e.campus ? `<span style="font-weight:500;font-size:13px">(${esc(e.campus)})</span>` : ''}</div><div class="m">${esc(e.major)}</div></div>
+      <div class="top"><div class="u">${esc(e.univ)}${e.campus ? `<span style="font-weight:500;font-size:13px">(${esc(e.campus)})</span>` : ''}</div><div class="m">${esc(e.major)} · 최종등록${parseMulti(e.multi).length ? ` · 외 ${parseMulti(e.multi).length}곳 합격` : ''}</div></div>
       <div class="body"><span class="nm">${esc(e.name)}</span> · ${esc(e.hsMajor || '')} · ${esc(e.year)} ${esc(e.track)} · 작품 ${(e.works || []).length}장
         <div style="margin-top:6px"><span class="badge b-${esc(s.status || '제출')}">${esc(s.status || '')}</span> ${e.ratio ? '경쟁률 ' + esc(e.ratio) : ''} ${e.special ? '· ⭐ ' + esc(e.special) : ''}</div>
         <div class="ex">${esc(e.q9 || e.q8)}</div></div></div>`;
@@ -325,12 +325,18 @@ function renderCards() {
 $('#cards').onclick = ev => { const c = ev.target.closest('[data-open]'); if (c) openEssay(c.dataset.open); };
 
 /* ---------- 상세 ---------- */
+function parseMulti(t) {
+  return String(t || '').split(/\s*\/\s*/).filter(Boolean).map(x => { const m = x.match(/^(.*?)\s*\(([^()]*)\)\s*$/); return m ? { univ: m[1], major: m[2] } : { univ: x, major: '' }; });
+}
+function finalName(e) { return (e.univ || '') + (e.campus ? '(' + e.campus + ')' : ''); }
+function schoolsOf(e) { return [{ univ: finalName(e), major: e.major || '', fin: true }].concat(parseMulti(e.multi)); }
+function schoolsText(e) { return schoolsOf(e).filter(x => x.univ || x.major).map(x => `${x.univ} ${x.major}`.trim() + (x.fin ? '(최종등록)' : '')).join(', '); }
 function prepText(e) { return (e.prep || '-').replace('+', ' + ') + (e.academy ? ` (${e.academy})` : ''); }
 function interviewText(e) {
-  const L = [`[선배들이 알려주는 충남예고 미술과 합격수기]`, `${e.year} ${e.track} | ${e.univ}${e.campus ? '(' + e.campus + ')' : ''} ${e.major} 합격`, '',
+  const L = [`[선배들이 알려주는 충남예고 미술과 합격수기]`, `${e.year} ${e.track} | ${finalName(e)} ${e.major} 최종등록`, '',
     `합격생 이름 : ${e.name}`, `출신고교 : ${e.highSchool}`, `전공 : ${e.hsMajor || '-'}`, `전공실기 : ${prepText(e)}`, `전공실기경력 : ${e.career}`,
-    `합격년도 : ${e.year} / 구분 : ${e.track}`, `대학 : ${e.univ}${e.campus ? '(' + e.campus + ')' : ''}`, `합격 학과 : ${e.major}`,
-    `경쟁률 : ${e.ratio || '-'}`, `특기사항 : ${e.special || '-'}`, `복수합격 : ${e.multi || '-'}`,
+    `합격년도 : ${e.year} / 구분 : ${e.track}`, `최종등록 : ${finalName(e)} ${e.major}`, `합격 학교 : ${schoolsText(e) || '-'}`,
+    `경쟁률 : ${e.ratio || '-'}`, `특기사항 : ${e.special || '-'}`,
     `내신등급(국·영·사 평균) : ${e.gpa || '-'}`, `모의고사 : ${e.mock || '-'}`, ''];
   Q_TITLES.forEach((t, i) => L.push(`Q${i + 1}. ${t}`, e['q' + (i + 1)] || '', ''));
   L.push(`■ 평소작품 ${(e.works || []).length}장`, '', NOTICE);
@@ -341,7 +347,7 @@ function openEssay(token) {
   if (!e) return;
   $('#sheet').innerHTML = `
     <div class="hd"><div><div class="hint">${esc(e.year)} ${esc(e.track)} · 제출 ${esc(e.submittedAt)}${e.editCount > 0 ? ` · 수정 ${esc(e.editCount)}회` : ''}</div>
-      <h2>${esc(e.univ)}${e.campus ? '(' + esc(e.campus) + ')' : ''} ${esc(e.major)}</h2></div><div class="sp"></div>
+      <h2>${esc(finalName(e))} ${esc(e.major)} <span class="badge b-승인" style="vertical-align:middle">최종등록</span></h2></div><div class="sp"></div>
       <button class="btn sm ghost" id="cpTxt">원고 복사</button><button class="btn sm ghost" onclick="window.print()">인쇄/PDF</button><button class="btn sm" id="closeM">닫기</button></div>
     <dl class="kv">
       <dt>합격생</dt><dd>${esc(e.name)}</dd>
@@ -349,7 +355,8 @@ function openEssay(token) {
       <dt>전공</dt><dd>${esc(e.hsMajor || '-')}</dd>
       <dt>전공실기</dt><dd>${esc(prepText(e))}</dd>
       <dt>전공실기경력</dt><dd>${esc(e.career)}</dd><dt>경쟁률</dt><dd>${esc(e.ratio || '-')}</dd>
-      <dt>특기사항</dt><dd>${esc(e.special || '-')}</dd><dt>복수합격</dt><dd>${esc(e.multi || '-')}</dd>
+      <dt>합격 학교</dt><dd>${schoolsOf(e).filter(x => x.univ || x.major).map(x => `${esc(x.univ)} · ${esc(x.major)}${x.fin ? ' <span class="badge b-승인">최종등록</span>' : ''}`).join('<br>') || '-'}</dd>
+      <dt>특기사항</dt><dd>${esc(e.special || '-')}</dd>
       <dt>내신등급</dt><dd>${esc(e.gpa || '-')} <span class="hint">(국·영·사 평균)</span></dd>
       <dt>모의고사</dt><dd>${esc(e.mock || '-')}</dd></dl>
     <b>평소작품 ${(e.works || []).length}장</b>
@@ -406,10 +413,10 @@ $('#baseUrl').onchange = () => ls('hk_base', baseUrl());
 
 /* ---------- CSV ---------- */
 $('#csvBtn').onclick = () => {
-  const cols = [['이름', 'name'], ['출신고교', 'highSchool'], ['고교전공', 'hsMajor'], ['전공실기', 'prep'], ['학원명', 'academy'], ['전공실기경력', 'career'], ['합격년도', 'year'], ['구분', 'track'], ['대학', 'univ'], ['캠퍼스', 'campus'], ['합격 학과', 'major'], ['경쟁률', 'ratio'], ['특기사항', 'special'], ['복수합격', 'multi'], ['내신(국영사 평균)', 'gpa'], ['모의고사', 'mock'],
+  const cols = [['이름', 'name'], ['출신고교', 'highSchool'], ['고교전공', 'hsMajor'], ['전공실기', 'prep'], ['학원명', 'academy'], ['전공실기경력', 'career'], ['합격년도', 'year'], ['구분', 'track'], ['최종등록 학교', 'finalU'], ['최종등록 학과', 'major'], ['그 외 합격', 'multi'], ['합격 학교 수', 'nSch'], ['경쟁률', 'ratio'], ['특기사항', 'special'], ['내신(국영사 평균)', 'gpa'], ['모의고사', 'mock'],
     ...Q_TITLES.map((t, i) => ['Q' + (i + 1) + ' ' + t, 'q' + (i + 1)]), ['작품수', 'workCount'], ['제출일시', 'submittedAt']];
   const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
-  const csv = '\uFEFF' + [q(NOTICE), cols.map(c => q(c[0])).join(',')].concat(filteredEssays().map(e => cols.map(c => q(c[1] === 'workCount' ? (e.works || []).length : e[c[1]])).join(','))).join('\r\n');
+  const csv = '\uFEFF' + [q(NOTICE), cols.map(c => q(c[0])).join(',')].concat(filteredEssays().map(e => cols.map(c => q(c[1] === 'workCount' ? (e.works || []).length : c[1] === 'finalU' ? finalName(e) : c[1] === 'nSch' ? schoolsOf(e).filter(x => x.univ || x.major).length : e[c[1]])).join(','))).join('\r\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
   a.download = '충남예고_합격수기_' + new Date().toISOString().slice(0, 10) + '.csv'; a.click();
 };
